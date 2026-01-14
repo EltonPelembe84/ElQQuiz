@@ -1,0 +1,7 @@
+<platform name="android">
+    <icon src="icons/256.png" density="ldpi"/>
+    <icon src="icons/384.png" density="mdpi"/>
+    <icon src="icons/512.png" density="hdpi"/>
+    <icon src="icons/768.png" density="xhdpi"/>
+    <icon src="icons/1024.png" density="xxhdpi"/>
+</platform>

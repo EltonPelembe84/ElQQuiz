@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>ElQQuiz</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2d8cff">
+
+</head>
+<body>
+  <!-- POLÍTICA DO APLICATIVO -->
+<div id="policyScreen" class="screen active">
+  <header>
+    <h1>ElQQuiz</h1>
+    <p class="slogan">Learn English while having fun</p>
+  </header>
+
+  <div class="policy-box">
+
+  <h2>📜 Política de Privacidade e Uso – ElQQuiz</h2>
+
+<p>
+O <strong>ElQQuiz</strong> é um aplicativo educacional criado com o objetivo de ajudar
+pessoas a aprender inglês de forma prática, interativa e sem medo de errar.
+A sua privacidade e segurança são muito importantes para nós.
+</p>
+
+<h3>1. Finalidade do Aplicativo</h3>
+<p>
+O ElQQuiz é destinado exclusivamente para fins educacionais.
+Ele utiliza conversação, escrita e voz para ajudar o usuário a
+praticar inglês em situações do dia a dia, como café, escola, trabalho,
+viagens e outros contextos reais.
+</p>
+
+<h3>2. Dados Coletados</h3>
+<p>
+O ElQQuiz <strong>não coleta dados pessoais sensíveis</strong> como nome real,
+documentos, localização exata, contatos, fotos ou informações bancárias.
+</p>
+
+<p>
+Os únicos dados armazenados são:
+</p>
+
+<ul>
+  <li>Progresso nos níveis</li>
+  <li>Número de estrelas conquistadas</li>
+  <li>Níveis desbloqueados</li>
+  <li>Desafios e tarefas concluídas</li>
+  <li>Preferências básicas de uso</li>
+</ul>
+
+<p>
+Esses dados são armazenados <strong>localmente no dispositivo do usuário</strong>,
+através do navegador (localStorage), e servem apenas para melhorar
+a experiência de aprendizado.
+</p>
+
+<h3>3. Uso do Microfone (Voz)</h3>
+<p>
+O ElQQuiz pode utilizar o microfone do dispositivo <strong>apenas quando o usuário
+clica voluntariamente no botão de voz 🎤</strong>.
+</p>
+
+<ul>
+  <li>Nenhuma gravação é salva</li>
+  <li>Nenhum áudio é armazenado</li>
+  <li>Nenhum áudio é compartilhado</li>
+</ul>
+
+<p>
+O áudio é usado apenas para transformar a fala em texto, permitindo
+feedback educacional de pronúncia.
+</p>
+
+<h3>4. Uso de Inteligência Artificial</h3>
+<p>
+O ElQQuiz utiliza Inteligência Artificial para:
+</p>
+
+<ul>
+  <li>Analisar respostas escritas</li>
+  <li>Dar feedback educativo</li>
+  <li>Incentivar o aluno</li>
+  <li>Ajudar na pronúncia</li>
+</ul>
+
+<p>
+As respostas enviadas à IA são usadas apenas para gerar feedback imediato
+e <strong>não são usadas para identificar o usuário</strong>.
+</p>
+
+<h3>5. Compartilhamento de Dados</h3>
+<p>
+O ElQQuiz <strong>não vende, não aluga e não compartilha</strong> dados dos usuários
+com terceiros para fins comerciais.
+</p>
+
+<h3>6. Segurança</h3>
+<p>
+Embora nenhum sistema seja 100% seguro, tomamos cuidados para que
+o ElQQuiz funcione de forma segura e responsável,
+limitando ao máximo a coleta de informações.
+</p>
+
+<h3>7. Público-Alvo</h3>
+<p>
+O aplicativo é indicado para adolescentes e adultos.
+Menores de idade devem utilizar o app com autorização de um responsável.
+</p>
+
+<h3>8. Erros e Aprendizado</h3>
+<p>
+O ElQQuiz é um ambiente seguro de aprendizado.
+Errar faz parte do processo e nenhuma resposta errada gera punição,
+exposição ou julgamento.
+</p>
+
+<h3>9. Alterações nesta Política</h3>
+<p>
+Esta política pode ser atualizada no futuro para melhorias do aplicativo.
+Sempre que isso acontecer, a versão atualizada estará disponível no app.
+</p>
+
+<h3>10. Aceitação</h3>
+<p>
+Ao clicar em <strong>"Concordo e Quero Jogar"</strong>, você confirma que leu,
+compreendeu e aceita esta Política de Privacidade e Uso.
+<h3>11. Suporte</h3>
+<p>
+Caso tenha dúvidas, sugestões ou problemas,
+você pode entrar em contacto connosco através
+do nosso canal oficial de suporte disponível no aplicativo.
+</p>
+
+</p>
+    <button id="acceptPolicy" class="main-btn">
+      Concordo com a Política e Quero Jogar 🚀
+    </button>
+  </div>
+</div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="screen active">
+  <header>
+    <h1>ElQQuiz</h1>
+    <p class="slogan">Learn English while having fun</p>
+  </header>
+
+  <div class="message">
+    <p><strong>Keep practicing daily!</strong></p>
+    <p>Mistakes are part of learning. Complete tasks, earn stars, and progress!</p>
+  </div>
+
+  <div class="daily-tasks">
+    <h3>Daily Tasks 🌟</h3>
+    <ul id="dailyTasks">
+      <li>Practice 1 level <span class="taskProgress" id="task1Progress">0%</span></li>
+      <li>Answer 10 questions <span class="taskProgress" id="task2Progress">0%</span></li>
+      <li>Speak at least 5 answers <span class="taskProgress" id="task3Progress">0%</span></li>
+    </ul>
+    <div class="progress-bar">
+      <div id="dailyProgressFill"></div>
+    </div>
+  </div>
+
+  <div class="levels">
+    <div class="level ready" data-level="level1">☕ Café</div>
+    <div class="level locked" data-level="level2">🎓 School</div>
+    <div class="level locked" data-level="level3">🏠 Home</div>
+    <div class="level locked" data-level="level4">💼 Work</div>
+    <div class="level locked" data-level="level5">🛒 Shopping</div>
+    <div class="level locked" data-level="level6">🍽️ Restaurant</div>
+    <div class="level locked" data-level="level7">🚗 Travel</div>
+    <div class="level locked" data-level="level8">🏖️ Vacation</div>
+    <div class="level locked" data-level="level9">🏫 University</div>
+    <div class="level locked" data-level="level10">🎉 Party</div>
+  </div>
+
+  <div class="player-info">
+    <h3>Your Progress 🏆</h3>
+    <p>Stars earned: <span id="playerStars">0</span></p>
+    <div class="progress-bar">
+      <div id="playerProgressFill"></div>
+    </div>
+    <p>Prizes collected: <span id="playerPrizes">None</span></p>
+  </div>
+</div>
+
+<!-- NÍVEIS -->
+<div id="levelScreen" class="screen">
+  <h2 id="levelTitle"></h2>
+  <div id="hud">
+    ⭐ <span id="score">0</span>
+  </div>
+
+  <div class="chat" id="chat"></div>
+
+  <div class="controls">
+    <input type="text" id="userInput" placeholder="Type or speak your answer...">
+    <button id="micBtn">🎤</button>
+    <button id="sendBtn">Send</button>
+  </div>
+
+  <div id="levelSummary" class="summary hidden">
+    <h3>Level Completed!</h3>
+    <p id="summaryText"></p>
+    <button id="btnHome">Home</button>
+    <button id="btnRepeat">Repeat Level</button>
+    <button id="btnNext" class="hidden">Next Level</button>
+    <button id="repeatVoice">🔊 Repeat</button>
+
+  </div>
+
+  <button class="back-btn" id="backDashboard">← Back</button>
+</div>
+
+<script src="script.js"></script>
+
+<a
+  href="https://wa.me/258848880077"
+  target="_blank"
+  id="whatsappSupport"
+  aria-label="WhatsApp Support"
+>
+  💬
+</a>
+
+</body>
+</html>
